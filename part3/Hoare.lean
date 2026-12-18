@@ -88,8 +88,44 @@ theorem tmp0 : Hoare P0 Prog0 P3 := by
     apply (Hoare.affectation P1 "R")
   · apply (Hoare.affectation P3 "D")
 
-
 def P4 := Predicate.eq (Expression.var "A") (Expression.plus (Expression.mult (Expression.var "D") (Expression.var "B")) (Expression.minus (Expression.var "R") (Expression.var "B")))
-def P5 := Predicate.and (Predicate.le (Expression.var "B") (Expression.var "R")) P3
+def P5 := Predicate.and P3 (Predicate.le (Expression.var "B") (Expression.var "R"))
 def P6 := Predicate.eq (Expression.var "A") (Expression.plus (Expression.mult (Expression.plus (Expression.var "D") (Expression.val 1)) (Expression.var "B")) (Expression.minus (Expression.var "R") (Expression.var "B")))
 def Prog1 := Program.sequence (Program.affectation "D" (Expression.plus (Expression.var "D") (Expression.val 1))) (Program.affectation "R" (Expression.minus (Expression.var "R") (Expression.var "B")))
+
+theorem tmp1 : Hoare P5 Prog1 P3 := by
+  apply Hoare.sequence P5 P4
+  · apply Hoare.weakning P5 P4 P6
+    apply is_true.d
+    intros f
+    unfold P5 P6 P3
+    unfold interpret_predicate
+    unfold interpret_predicate
+    unfold interpret_predicate
+    unfold interpret_expression
+    unfold interpret_expression
+    unfold interpret_expression
+    unfold interpret_expression
+    rw [decide_eq_true_eq]
+    rw [decide_eq_true_eq]
+    rw [decide_eq_true_eq]
+    rw [decide_eq_true_eq]
+    rw [decide_eq_true_eq]
+    intros H
+    rw [Nat.mul_comm] ; rw [Nat.mul_add]; rw [Nat.mul_one]
+    rw [Nat.add_comm];
+    rw [Nat.add_comm ((f "B") * (f "D")) (f "B")]
+    rw [<- Nat.add_assoc]
+    rw [Nat.sub_add_cancel]; rw [Nat.add_comm]; rw [Nat.mul_comm];exact H.left;exact H.right
+    apply Hoare.affectation P4 "D"
+  · apply Hoare.affectation P3 "R"
+
+def Prog := Program.sequence Prog0 (Program.while (Predicate.le (Expression.var "B") (Expression.var "R")) Prog1)
+def P7   := (Predicate.and (Predicate.not (Predicate.le (Expression.var "B") (Expression.var "R"))) P3)
+
+theorem final : Hoare Predicate.true Prog P7 := by
+  apply Hoare.sequence Predicate.true P3 P7
+  apply tmp0
+  unfold P3 P7
+  apply Hoare.while
+  apply tmp1
