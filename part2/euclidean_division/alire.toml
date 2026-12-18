@@ -1,0 +1,11 @@
+name = "euclidean_division"
+description = "Shiny new project"
+version = "0.1.0-dev"
+
+authors = ["Vincent Filou"]
+maintainers = ["Vincent Filou <vincent.filou@gmail.com>"]
+maintainers-logins = ["vincentfilou"]
+
+executables = ["main"]
+[[depends-on]]
+gnatprove = "^13.2.1"
