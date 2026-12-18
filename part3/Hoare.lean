@@ -120,12 +120,11 @@ theorem tmp1 : Hoare P5 Prog1 P3 := by
     apply Hoare.affectation P4 "D"
   · apply Hoare.affectation P3 "R"
 
-def Prog := Program.sequence Prog0 (Program.while (Predicate.le (Expression.var "B") (Expression.var "R")) Prog1)
+def Euclid := Program.sequence Prog0 (Program.while (Predicate.le (Expression.var "B") (Expression.var "R")) Prog1)
 def P7   := (Predicate.and (Predicate.not (Predicate.le (Expression.var "B") (Expression.var "R"))) P3)
 
-theorem final : Hoare Predicate.true Prog P7 := by
+theorem final : Hoare Predicate.true Euclid P7 := by
   apply Hoare.sequence Predicate.true P3 P7
   apply tmp0
-  unfold P3 P7
   apply Hoare.while
   apply tmp1
